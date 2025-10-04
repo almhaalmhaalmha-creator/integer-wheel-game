@@ -48,7 +48,8 @@ export default function Home() {
   const pointerAngles = { top: -90, bottom: 90 };
 
   const indexUnderPointer = (pointerDeg: number) => {
-    const a = ((pointerDeg - (rotation % 360) + sliceAngle / 2) + 360) % 360;
+    const R = ((rotation % 360) + 360) % 360;
+    const a = ((pointerDeg - R + 90) + 360) % 360;
     const idx = Math.floor(a / sliceAngle) % sliceCount;
     return idx;
   };
