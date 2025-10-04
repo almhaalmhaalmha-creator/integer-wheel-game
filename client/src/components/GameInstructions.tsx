@@ -25,11 +25,11 @@ export default function GameInstructions() {
             لمشاهدة ناتج الجمع الصحيح.
           </li>
           <li>
-            يمكنكِ تغيير قيم الشرائح من المصفوفة{" "}
-            <code className="bg-muted px-1.5 py-0.5 rounded font-mono text-xs">
-              values
-            </code>{" "}
-            داخل الكود (مثلاً إضافة أعداد أكبر/أصغر).
+            في كل مرة تضغطي{" "}
+            <span className="px-2 py-0.5 rounded-full bg-muted text-xs">
+              إعادة
+            </span>{" "}
+            ستتغير الأرقام تلقائيًا.
           </li>
         </ul>
       </CardContent>

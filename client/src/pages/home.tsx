@@ -7,10 +7,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
 export default function Home() {
-  const values = useMemo(() => [-9, -6, -3, -1, 1, 3, 6, 9], []);
-  const sliceCount = values.length;
+  const baseValues = useMemo(() => [-9, -6, -3, -1, 1, 3, 6, 9], []);
+  const sliceCount = baseValues.length;
   const sliceAngle = 360 / sliceCount;
 
+  const [values, setValues] = useState([...baseValues]);
   const [rotation, setRotation] = useState(0);
   const [isSpinning, setIsSpinning] = useState(false);
   const [hasSpun, setHasSpun] = useState(false);
@@ -42,6 +43,8 @@ export default function Home() {
     console.log('Reset triggered');
     setShowAnswer(false);
     setHasSpun(false);
+    const newVals = baseValues.map(() => Math.floor(Math.random() * 19) - 9);
+    setValues(newVals);
     setRotation(0);
   };
 
