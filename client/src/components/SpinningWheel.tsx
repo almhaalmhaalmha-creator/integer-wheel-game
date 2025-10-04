@@ -4,9 +4,10 @@ import { useMemo } from "react";
 interface SpinningWheelProps {
   values: number[];
   rotation: number;
+  duration?: number;
 }
 
-export default function SpinningWheel({ values, rotation }: SpinningWheelProps) {
+export default function SpinningWheel({ values, rotation, duration = 2.8 }: SpinningWheelProps) {
   const sliceCount = values.length;
   const sliceAngle = 360 / sliceCount;
   const size = 360;
@@ -57,7 +58,7 @@ export default function SpinningWheel({ values, rotation }: SpinningWheelProps) 
         viewBox={`0 0 ${size} ${size}`}
         className="drop-shadow-xl rounded-full bg-white/60 backdrop-blur"
         animate={{ rotate: rotation }}
-        transition={{ type: "tween", ease: [0.2, 0.8, 0.2, 1], duration: 2.8 }}
+        transition={{ type: "tween", ease: [0.2, 0.8, 0.2, 1], duration }}
       >
         {slices.map(({ i, d, tx, ty }) => (
           <g key={i}>

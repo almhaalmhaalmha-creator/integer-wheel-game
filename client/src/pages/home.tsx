@@ -15,6 +15,7 @@ export default function Home() {
   const [isSpinning, setIsSpinning] = useState(false);
   const [hasSpun, setHasSpun] = useState(false);
   const [showAnswer, setShowAnswer] = useState(false);
+  const [spinDuration, setSpinDuration] = useState(2.8);
 
   const spin = () => {
     if (isSpinning) return;
@@ -26,7 +27,8 @@ export default function Home() {
     const offset = Math.random() * 360;
     const target = rotation + extraTurns * 360 + offset;
 
-    const duration = 2.8;
+    const duration = 2 + extraTurns * 0.2;
+    setSpinDuration(duration);
 
     setRotation(target);
     setTimeout(() => {
@@ -46,7 +48,7 @@ export default function Home() {
   const pointerAngles = { top: -90, bottom: 90 };
 
   const indexUnderPointer = (pointerDeg: number) => {
-    const a = ((pointerDeg - (rotation % 360)) + 360) % 360;
+    const a = ((pointerDeg - (rotation % 360) + sliceAngle / 2) + 360) % 360;
     const idx = Math.floor(a / sliceAngle) % sliceCount;
     return idx;
   };
@@ -63,7 +65,7 @@ export default function Home() {
           <div className="relative">
             <WheelPointer position="top" />
             <WheelPointer position="bottom" />
-            <SpinningWheel values={values} rotation={rotation} />
+            <SpinningWheel values={values} rotation={rotation} duration={spinDuration} />
           </div>
 
           <div className="flex flex-wrap items-center gap-3 mt-2">
