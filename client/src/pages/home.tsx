@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import SpinningWheel from "@/components/SpinningWheel";
 import WheelPointer from "@/components/WheelPointer";
 import EquationDisplay from "@/components/EquationDisplay";
@@ -16,6 +16,7 @@ export default function Home() {
   const [isSpinning, setIsSpinning] = useState(false);
   const [hasSpun, setHasSpun] = useState(false);
   const [showAnswer, setShowAnswer] = useState(false);
+  const [autoNextDelay] = useState(1400);
   const [spinDuration, setSpinDuration] = useState(2.8);
 
   const spin = () => {
@@ -47,6 +48,18 @@ export default function Home() {
     setValues(newVals);
     setRotation(0);
   };
+
+  useEffect(() => {
+    if (!showAnswer) return;
+    const t = setTimeout(() => {
+      const newVals = values.map(() => Math.floor(Math.random() * 19) - 9);
+      setValues(newVals);
+      setHasSpun(false);
+      setShowAnswer(false);
+      spin();
+    }, autoNextDelay);
+    return () => clearTimeout(t);
+  }, [showAnswer]);
 
   const pointerAngles = { top: -90, bottom: 90 };
 
